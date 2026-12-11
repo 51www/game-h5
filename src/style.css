@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #app {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-cream text-ink font-round antialiased;
+    -webkit-tap-highlight-color: transparent;
+    background-image:
+      radial-gradient(circle at 12% 8%, rgba(255, 183, 101, 0.28), transparent 42%),
+      radial-gradient(circle at 88% 0%, rgba(63, 200, 180, 0.22), transparent 46%),
+      radial-gradient(circle at 50% 100%, rgba(255, 214, 170, 0.35), transparent 55%);
+    background-attachment: fixed;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-2xl px-5 py-3 font-bold
+      transition-all duration-150 select-none active:translate-y-[2px] disabled:opacity-40
+      disabled:cursor-not-allowed disabled:active:translate-y-0;
+  }
+
+  .btn-primary {
+    @apply btn bg-brand-500 text-white shadow-soft hover:bg-brand-600;
+  }
+
+  .btn-teal {
+    @apply btn bg-teal-500 text-white shadow-soft hover:bg-teal-600;
+  }
+
+  .btn-ghost {
+    @apply btn bg-white/80 text-ink ring-1 ring-black/5 hover:bg-white;
+  }
+
+  .panel {
+    @apply rounded-3xl bg-white/85 p-5 shadow-soft ring-1 ring-black/5 backdrop-blur;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full bg-brand-50 px-3 py-1 text-xs font-bold text-brand-700;
+  }
+}
+
+/* 通用小动画 */
+@keyframes pop-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.9) translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-pop {
+  animation: pop-in 0.25s ease-out both;
+}
+
+@keyframes float-soft {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-float {
+  animation: float-soft 3s ease-in-out infinite;
+}
+
+/* 隐藏滚动条但保留滚动 */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
