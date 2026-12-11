@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onUnmounted, ref } from 'vue'
 import BackBar from '../components/BackBar.vue'
+import { playSound, vibrate } from '../composables/useSound'
 
 type Phase = 'idle' | 'playing' | 'over'
 
@@ -15,6 +16,7 @@ const moleIndex = ref<number | null>(null)
 const isGold = ref(false)
 const popup = ref<{ index: number; text: string } | null>(null)
 const best = ref<number>(Number(localStorage.getItem(BEST_KEY) ?? 0))
+const isNewBest = ref(false)
 
 let spawnTimer: ReturnType<typeof setTimeout> | null = null
 let hideTimer: ReturnType<typeof setTimeout> | null = null
@@ -43,7 +45,9 @@ function startGame() {
   timeLeft.value = GAME_SECONDS
   moleIndex.value = null
   popup.value = null
+  isNewBest.value = false
 
+  playSound('tap')
   countdownTimer = setInterval(() => {
     timeLeft.value--
     if (timeLeft.value <= 0) endGame()
@@ -78,6 +82,8 @@ function whack(index: number) {
   hits.value++
 
   popup.value = { index, text: `+${gain}` }
+  playSound(isGold.value ? 'match' : 'score')
+  vibrate(isGold.value ? [12, 24, 12] : 12)
   if (popupTimer) clearTimeout(popupTimer)
   popupTimer = setTimeout(() => (popup.value = null), 420)
 
@@ -90,10 +96,14 @@ function endGame() {
   phase.value = 'over'
   moleIndex.value = null
   popup.value = null
-  if (score.value > best.value) {
+  const beatBest = score.value > best.value && score.value > 0
+  if (beatBest) {
     best.value = score.value
     localStorage.setItem(BEST_KEY, String(best.value))
   }
+  isNewBest.value = beatBest
+  playSound(beatBest ? 'win' : 'lose')
+  vibrate(beatBest ? [18, 50, 18, 50, 40] : 30)
 }
 
 onUnmounted(clearTimers)
@@ -179,10 +189,11 @@ onUnmounted(clearTimers)
             <button class="btn-primary px-8 py-3" @click="startGame">开始游戏</button>
           </template>
           <template v-else>
-            <div class="text-5xl">{{ score >= best && score > 0 ? '🏆' : '⏱️' }}</div>
+            <div class="text-5xl">{{ isNewBest ? '🏆' : '⏱️' }}</div>
             <p class="text-lg font-black">本局得分 {{ score }}</p>
             <p class="text-sm text-ink/55">
-              敲中 {{ hits }} 只 · 最高分 {{ best }}
+              <span v-if="isNewBest" class="font-bold text-brand-600">新纪录！</span>
+              <span v-else>敲中 {{ hits }} 只</span> · 最高分 {{ best }}
             </p>
             <div class="flex gap-2">
               <button class="btn-primary px-6 py-3" @click="startGame">再来一局</button>

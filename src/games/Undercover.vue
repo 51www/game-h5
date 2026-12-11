@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onUnmounted, ref, watch } from 'vue'
 import BackBar from '../components/BackBar.vue'
+import { playSound, vibrate } from '../composables/useSound'
 import { categories, pickWordPair, totalWordPairs } from '../data/words'
 
 interface Player {
@@ -67,7 +68,11 @@ function startTimer() {
     if (timerLeft.value > 0) {
       timerLeft.value--
     }
-    if (timerLeft.value === 0) stopTimer()
+    if (timerLeft.value === 0) {
+      stopTimer()
+      playSound('wrong')
+      vibrate(20)
+    }
   }, 1000)
 }
 
@@ -95,20 +100,31 @@ function startGame() {
   round.value = 1
   timerLeft.value = 90
   phase.value = 'reveal'
+  playSound('tap')
+}
+
+function revealCard() {
+  if (isFlipped.value) return
+  isFlipped.value = true
+  playSound('tap')
+  vibrate(8)
 }
 
 function nextPlayer() {
   if (revealIndex.value < players.value.length - 1) {
     revealIndex.value++
     isFlipped.value = false
+    playSound('tap')
   } else {
     phase.value = 'discuss'
+    playSound('tap')
   }
 }
 
 function goVote() {
   stopTimer()
   phase.value = 'vote'
+  playSound('tap')
 }
 
 function eliminate(id: number) {
@@ -130,6 +146,14 @@ function eliminate(id: number) {
     winner.value = null
   }
 
+  if (winner.value) {
+    playSound('win')
+    vibrate([18, 50, 18, 50, 40])
+  } else {
+    playSound(p.isUndercover ? 'match' : 'wrong')
+    vibrate(20)
+  }
+
   phase.value = 'roundResult'
 }
 
@@ -139,6 +163,7 @@ function nextRound() {
   timerLeft.value = 90
   stopTimer()
   phase.value = 'vote'
+  playSound('tap')
 }
 
 function backToSetup() {
@@ -267,7 +292,7 @@ onUnmounted(stopTimer)
         <div
           class="relative mx-auto flex h-64 w-full max-w-sm cursor-pointer select-none items-center justify-center rounded-[28px] shadow-soft transition-transform active:scale-[0.99]"
           :class="isFlipped ? 'bg-white ring-1 ring-black/5' : 'bg-gradient-to-br from-brand-500 to-brand-700'"
-          @click="isFlipped = true"
+          @click="revealCard"
         >
           <div v-if="!isFlipped" class="text-center text-white">
             <div class="mb-3 text-5xl animate-float">🎴</div>
@@ -284,7 +309,7 @@ onUnmounted(stopTimer)
         </div>
 
         <div class="mt-6 flex gap-3">
-          <button class="btn-ghost flex-1" @click="isFlipped = true">再看一眼</button>
+          <button class="btn-ghost flex-1" @click="revealCard">再看一眼</button>
           <button class="btn-primary flex-[2]" :disabled="!isFlipped" @click="nextPlayer">
             {{ revealIndex === players.length - 1 ? '全员看完，开始描述' : '我记住了，下一位' }}
           </button>

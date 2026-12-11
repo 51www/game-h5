@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { RouterLink } from 'vue-router'
 import { games } from '../data/games'
+import SoundToggle from '../components/SoundToggle.vue'
+import { playSound } from '../composables/useSound'
 
 const tagColor: Record<string, string> = {
   聚会: 'bg-[#FFE3C2] text-[#B3540F]',
@@ -13,8 +15,8 @@ const tagColor: Record<string, string> = {
 <template>
   <div class="mx-auto w-full max-w-5xl px-4 pb-16 pt-8 sm:px-6 sm:pt-12">
     <!-- 顶部欢迎区 -->
-    <header class="mb-8 flex flex-col gap-4 sm:mb-10 sm:flex-row sm:items-end sm:justify-between">
-      <div>
+    <header class="relative mb-8 flex flex-col gap-4 sm:mb-10 sm:flex-row sm:items-end sm:justify-between">
+      <div class="pr-14 sm:pr-0">
         <span class="chip mb-3">👨‍👩‍👧‍👦 全家一起玩</span>
         <h1 class="text-3xl font-black tracking-tight sm:text-4xl">
           家庭<span class="text-brand-600">游戏屋</span>
@@ -23,9 +25,12 @@ const tagColor: Record<string, string> = {
           不用下载、不用注册，打开就能玩。一台设备，全家开局。
         </p>
       </div>
-      <div class="hidden items-center gap-2 rounded-2xl bg-white/70 px-4 py-3 text-xs text-ink/60 shadow-soft ring-1 ring-black/5 sm:flex">
-        <span class="text-lg">🎲</span>
-        <span>共 {{ games.length }} 款小游戏</span>
+      <div class="absolute right-0 top-0 flex items-center gap-2 sm:static">
+        <div class="hidden items-center gap-2 rounded-2xl bg-white/70 px-4 py-3 text-xs text-ink/60 shadow-soft ring-1 ring-black/5 sm:flex">
+          <span class="text-lg">🎲</span>
+          <span>共 {{ games.length }} 款小游戏</span>
+        </div>
+        <SoundToggle class="!h-10 !w-10 !rounded-2xl" />
       </div>
     </header>
 
@@ -38,6 +43,7 @@ const tagColor: Record<string, string> = {
         class="group relative flex flex-col overflow-hidden rounded-3xl bg-white/85 p-3.5 shadow-soft ring-1 ring-black/5
           transition-all duration-200 hover:-translate-y-1 hover:shadow-lg active:translate-y-0 sm:p-4"
         :style="{ animationDelay: i * 40 + 'ms' }"
+        @click="playSound('tap')"
       >
         <div
           class="pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full bg-gradient-to-br opacity-20 blur-xl transition-opacity group-hover:opacity-35"

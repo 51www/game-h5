@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 import BackBar from '../components/BackBar.vue'
+import { playSound, vibrate } from '../composables/useSound'
 
 type Dir = 'left' | 'right' | 'up' | 'down'
 
@@ -77,6 +78,11 @@ function newGame() {
   addRandomTile()
 }
 
+function restart() {
+  playSound('tap')
+  newGame()
+}
+
 function slide(values: number[]): { line: number[]; gained: number } {
   const nums = values.filter((v) => v !== 0)
   const merged: number[] = []
@@ -130,11 +136,22 @@ function move(dir: Dir) {
   score.value += gainedTotal
   addRandomTile()
 
+  if (gainedTotal > 0) {
+    playSound('score')
+    vibrate(8)
+  } else {
+    playSound('tap')
+  }
+
   if (!won.value && board.value.includes(2048)) {
     won.value = true
+    playSound('win')
+    vibrate([18, 50, 18, 50, 40])
   }
   if (!canMove()) {
     gameOver.value = true
+    playSound('lose')
+    vibrate(30)
   }
   if (score.value > best.value) {
     best.value = score.value
@@ -205,7 +222,7 @@ onUnmounted(() => {
           <div class="text-xs font-semibold text-ink/45">最高</div>
           <div class="text-2xl font-black tabular-nums">{{ best }}</div>
         </div>
-        <button class="btn-ghost px-4 py-3 text-sm" @click="newGame">重开</button>
+        <button class="btn-ghost px-4 py-3 text-sm" @click="restart">重开</button>
       </div>
 
       <div
@@ -237,7 +254,7 @@ onUnmounted(() => {
             <p class="text-2xl font-black text-white">达成 2048！</p>
             <div class="flex gap-2">
               <button class="btn-ghost px-5 py-2 text-sm" @click="keepPlaying = true">继续挑战</button>
-              <button class="btn-primary px-5 py-2 text-sm" @click="newGame">再来一局</button>
+              <button class="btn-primary px-5 py-2 text-sm" @click="restart">再来一局</button>
             </div>
           </div>
         </transition>
@@ -250,7 +267,7 @@ onUnmounted(() => {
             <div class="text-5xl">😵</div>
             <p class="text-xl font-black">没有可以移动的方块了</p>
             <p class="text-sm text-ink/55">本局得分 {{ score }}</p>
-            <button class="btn-primary px-6 py-3" @click="newGame">再来一局</button>
+            <button class="btn-primary px-6 py-3" @click="restart">再来一局</button>
           </div>
         </transition>
       </div>

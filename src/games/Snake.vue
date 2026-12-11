@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref } from 'vue'
 import BackBar from '../components/BackBar.vue'
+import { playSound, vibrate } from '../composables/useSound'
 
 type Phase = 'idle' | 'playing' | 'paused' | 'over'
 interface Cell {
@@ -64,19 +65,23 @@ function startGame() {
   lastTs = 0
   acc = 0
   startCountdown()
+  playSound('tap')
 }
 
 function startCountdown() {
   stopCountdown()
   countdown.value = 3
+  playSound('tick')
   countdownTimer = setInterval(() => {
     if (countdown.value === null) return
     countdown.value--
+    if (countdown.value > 0) playSound('tick')
     if (countdown.value <= 0) {
       countdown.value = null
       stopCountdown()
       lastTs = 0
       acc = 0
+      playSound('score')
     }
   }, 700)
 }
@@ -119,6 +124,8 @@ function step() {
   if (next.x === food.value.x && next.y === food.value.y) {
     score.value++
     placeFood()
+    playSound('score')
+    vibrate(10)
   } else {
     snake.value.pop()
   }
@@ -130,6 +137,8 @@ function gameOver() {
     best.value = score.value
     localStorage.setItem(BEST_KEY, String(best.value))
   }
+  playSound('boom')
+  vibrate([30, 40, 60])
 }
 
 function roundRect(x: number, y: number, w: number, h: number, r: number) {

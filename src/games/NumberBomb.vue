@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, ref } from 'vue'
 import BackBar from '../components/BackBar.vue'
+import { playSound, vibrate } from '../composables/useSound'
 
 type Phase = 'setup' | 'play' | 'boom'
 
@@ -38,6 +39,7 @@ function startGame() {
   error.value = ''
   phase.value = 'play'
   nextTick(() => inputEl.value?.focus())
+  playSound('tap')
 }
 
 async function submitGuess() {
@@ -56,8 +58,13 @@ async function submitGuess() {
 
   if (value === secret.value) {
     phase.value = 'boom'
+    playSound('boom')
+    vibrate([60, 50, 120])
     return
   }
+
+  playSound('tick')
+  vibrate(8)
 
   if (value < secret.value) {
     low.value = value + 1

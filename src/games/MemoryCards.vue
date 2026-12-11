@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, onUnmounted, ref } from 'vue'
 import BackBar from '../components/BackBar.vue'
+import { playSound, vibrate } from '../composables/useSound'
 
 interface Card {
   id: number
@@ -77,6 +78,8 @@ function flip(index: number) {
 
   if (!started.value) startClock()
   card.flipped = true
+  playSound('tap')
+  vibrate(8)
 
   if (firstIndex.value === null) {
     firstIndex.value = index
@@ -93,6 +96,8 @@ function flip(index: number) {
       card.matched = true
       firstIndex.value = null
       locked.value = false
+      playSound('match')
+      vibrate([10, 25, 10])
       checkWin()
     }, 420)
   } else {
@@ -101,6 +106,8 @@ function flip(index: number) {
       card.flipped = false
       firstIndex.value = null
       locked.value = false
+      playSound('wrong')
+      vibrate(20)
     }, 720)
   }
 }
@@ -114,6 +121,8 @@ function checkWin() {
       best.value = moves.value
       localStorage.setItem(BEST_KEY, String(best.value))
     }
+    playSound('win')
+    vibrate([18, 50, 18, 50, 40])
   }
 }
 

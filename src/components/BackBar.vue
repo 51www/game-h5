@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useRouter } from 'vue-router'
+import SoundToggle from './SoundToggle.vue'
 
 defineProps<{
   title: string
@@ -28,6 +29,7 @@ function goBack() {
         <span class="truncate">{{ title }}</span>
       </h1>
       <slot name="right" />
+      <SoundToggle />
     </div>
   </div>
 </template>
