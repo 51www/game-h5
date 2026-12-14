@@ -35,6 +35,24 @@ export const games: GameMeta[] = [
     theme: 'from-[#FF7B7B] to-[#E14B4B]'
   },
   {
+    path: '/draw-guess',
+    name: '你画我猜',
+    desc: '传手机轮流作画，看谁先猜出题目',
+    icon: '🎨',
+    tag: '聚会',
+    players: '2 人以上',
+    theme: 'from-[#FFB1BF] to-[#E5647E]'
+  },
+  {
+    path: '/tictactoe',
+    name: '井字棋',
+    desc: '三子连成一线，双人对战或挑战电脑',
+    icon: '⭕',
+    tag: '益智',
+    players: '2 人 / 人机',
+    theme: 'from-[#B7E38A] to-[#6FAF3A]'
+  },
+  {
     path: '/whack-a-mole',
     name: '打地鼠',
     desc: '30 秒内敲到更多地鼠，比拼手速',
@@ -69,5 +87,41 @@ export const games: GameMeta[] = [
     tag: '益智',
     players: '1 人',
     theme: 'from-[#FFC564] to-[#E99B17]'
+  },
+  {
+    path: '/match3',
+    name: '消消乐',
+    desc: '交换相邻水果，三个连成线就能消掉',
+    icon: '🍬',
+    tag: '休闲',
+    players: '1 人',
+    theme: 'from-[#FFB3C8] to-[#E8638A]'
+  },
+  {
+    path: '/tetris',
+    name: '俄罗斯方块',
+    desc: '堆叠方块消掉整行，越玩越快',
+    icon: '🧱',
+    tag: '休闲',
+    players: '1 人',
+    theme: 'from-[#9BE0D6] to-[#2AA695]'
+  },
+  {
+    path: '/gomoku',
+    name: '五子棋',
+    desc: '15 路棋盘连成五子，可挑战电脑',
+    icon: '⚫',
+    tag: '益智',
+    players: '2 人 / 人机',
+    theme: 'from-[#E8D6B8] to-[#B08A57]'
+  },
+  {
+    path: '/idiom-chain',
+    name: '成语接龙',
+    desc: '60 秒限时，尾字接首字看谁接得快',
+    icon: '📜',
+    tag: '益智',
+    players: '1 人 / 轮流',
+    theme: 'from-[#FFDDB0] to-[#C9772E]'
   }
 ]

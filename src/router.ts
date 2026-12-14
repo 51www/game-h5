@@ -16,6 +16,16 @@ const router = createRouter({
       component: () => import('./games/NumberBomb.vue')
     },
     {
+      path: '/draw-guess',
+      name: 'draw-guess',
+      component: () => import('./games/DrawGuess.vue')
+    },
+    {
+      path: '/tictactoe',
+      name: 'tictactoe',
+      component: () => import('./games/TicTacToe.vue')
+    },
+    {
       path: '/whack-a-mole',
       name: 'whack-a-mole',
       component: () => import('./games/WhackAMole.vue')
@@ -34,6 +44,26 @@ const router = createRouter({
       path: '/2048',
       name: 'game-2048',
       component: () => import('./games/Game2048.vue')
+    },
+    {
+      path: '/match3',
+      name: 'match3',
+      component: () => import('./games/Match3.vue')
+    },
+    {
+      path: '/tetris',
+      name: 'tetris',
+      component: () => import('./games/Tetris.vue')
+    },
+    {
+      path: '/gomoku',
+      name: 'gomoku',
+      component: () => import('./games/Gomoku.vue')
+    },
+    {
+      path: '/idiom-chain',
+      name: 'idiom-chain',
+      component: () => import('./games/IdiomChain.vue')
     },
     { path: '/:pathMatch(.*)*', redirect: '/' }
   ],
